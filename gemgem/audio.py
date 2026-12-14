@@ -5,6 +5,11 @@ import random
 
 import pygame
 
+try:  # dans le navigateur (pygbag), le module son n'est pas chargé automatiquement
+    import pygame.mixer  # noqa: F401
+except ImportError:
+    pass
+
 from .config import resource
 
 SOUNDS = ["select", "swap", "bad", "bomb", "star", "cube", "create", "shuffle", "level",

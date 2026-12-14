@@ -10,6 +10,11 @@ import os
 
 import pygame
 
+try:  # dans le navigateur (pygbag), le module son n'est pas chargé automatiquement
+    import pygame.mixer  # noqa: F401
+except ImportError:
+    pass
+
 from . import config
 from .assets import Assets, crystal_background
 from .audio import Audio
@@ -78,11 +83,14 @@ class Scene:
 
 class App:
     def __init__(self):
-        pygame.mixer.pre_init(44100, -16, 2, 512)
+        try:
+            pygame.mixer.pre_init(44100, -16, 2, 512)
+        except (AttributeError, pygame.error):
+            pass
         pygame.init()
         try:
             pygame.mixer.init()
-        except pygame.error:
+        except (AttributeError, pygame.error):
             pass
         self.storage = Storage()
         self.settings = self.storage.settings

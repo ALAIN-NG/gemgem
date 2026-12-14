@@ -2,6 +2,7 @@ name: Exécutable Windows
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -11,6 +12,7 @@ permissions:
 jobs:
   exe:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,16 +21,22 @@ jobs:
       - run: pip install -r requirements.txt pyinstaller
       - name: Construction
         run: python tools/build_exe.py
-      - name: Test de démarrage
-        shell: bash
-        env:
-          SDL_VIDEODRIVER: dummy
-          SDL_AUDIODRIVER: dummy
-          GEMGEM_SMOKE: "180"
-        run: ./dist/Gemgem/Gemgem.exe
       - name: Archive
         shell: pwsh
         run: Compress-Archive -Path dist/Gemgem -DestinationPath Gemgem-windows.zip
+      - name: Test de démarrage (depuis l'archive décompressée, comme un joueur)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          Expand-Archive Gemgem-windows.zip -DestinationPath essai
+          $env:GEMGEM_SMOKE = "240"
+          $env:SDL_VIDEODRIVER = "dummy"
+          $env:SDL_AUDIODRIVER = "dummy"
+          $p = Start-Process -FilePath essai/Gemgem/Gemgem.exe -Wait -PassThru
+          $log = Join-Path $env:APPDATA "Gemgem/erreur.txt"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.ExitCode -ne 0) { Write-Error "Gemgem.exe a échoué (code $($p.ExitCode))"; exit 1 }
+          "Gemgem.exe a démarré et s'est arrêté normalement."
       - uses: actions/upload-artifact@v4
         with:
           name: Gemgem-windows
