@@ -1,0 +1,40 @@
+name: Exécutable Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - name: Construction
+        run: python tools/build_exe.py
+      - name: Test de démarrage
+        shell: bash
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+          GEMGEM_SMOKE: "180"
+        run: ./dist/Gemgem/Gemgem.exe
+      - name: Archive
+        shell: pwsh
+        run: Compress-Archive -Path dist/Gemgem -DestinationPath Gemgem-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gemgem-windows
+          path: Gemgem-windows.zip
+      - name: Publication de la version
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Gemgem-windows.zip
