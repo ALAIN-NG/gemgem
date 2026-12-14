@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest>=8
+pygbag>=0.9
+pyinstaller>=6
+# régénération des ressources (tools/make_gems.py, tools/make_audio.py)
+cairocffi
+numpy
+scipy
