@@ -103,10 +103,10 @@ class GameScene(Scene):
         for w in self.widgets:
             w.focusable = False
 
-    def _overlay_buttons(self, specs):
+    def _overlay_buttons(self, specs, top=None):
         """Boutons centrés du panneau superposé (pause, fin…)."""
         self.overlay_widgets = []
-        y = 360 if len(specs) <= 3 else 330
+        y = top if top is not None else 360 if len(specs) <= 3 else 330
         for i, (label, cb, kind) in enumerate(specs):
             b = Button((C.W // 2 - 170, y + i * 74, 340, 60), label, cb, kind=kind, size=26)
             b.appear = -0.15 * i
@@ -121,7 +121,7 @@ class GameScene(Scene):
         self.app.audio.pause_music(True)
         specs = [("Reprendre", self.resume, "primary"), ("Recommencer", self.restart, "secondary")]
         specs.append(("Sauvegarder et quitter" if self._can_save() else "Menu principal", self.to_menu, "secondary"))
-        self._overlay_buttons(specs)
+        self._overlay_buttons(specs, top=300)  # le panneau va de 150 à 550
 
     def resume(self):
         self.state = "play"
