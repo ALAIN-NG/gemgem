@@ -3,7 +3,7 @@ import os
 import sys
 
 TITLE = "Gemgem"
-VERSION = "2.0"
+VERSION = "2.0.1"
 
 # Le jeu est dessiné sur une surface virtuelle de cette taille, puis mis à
 # l'échelle de la fenêtre (en gardant les proportions).

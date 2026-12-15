@@ -8,6 +8,7 @@ Jeu de gemmes à aligner en Python / Pygame : quatre modes de jeu, une aventure 
 
 - **Dans le navigateur** : https://alain-ng.github.io/gemgem/
 - **Sous Windows** : téléchargez `Gemgem-windows.zip` dans la page [Releases](https://github.com/ALAIN-NG/gemgem/releases), décompressez, lancez `Gemgem.exe`. Python n'est pas nécessaire.
+  L'exécutable n'est pas signé numériquement : Windows affiche « Éditeur inconnu » ou « Windows a protégé votre ordinateur ». Cliquez sur **Informations complémentaires** puis **Exécuter quand même**. Chaque version publiée indique l'empreinte SHA-256 de l'archive et possède une attestation de provenance GitHub (`gh attestation verify Gemgem-windows.zip -R ALAIN-NG/gemgem`), qui prouve qu'elle a été construite à partir de ce dépôt.
 - **Depuis les sources** (Windows, Linux, macOS) :
 
   ```bash
