@@ -8,6 +8,9 @@ import os
 import sys
 import traceback
 
+# pygbag (version navigateur) ne charge pygame que s'il voit cet import dans main.py
+import pygame  # noqa: F401
+
 
 def crash_log(text: str) -> str:
     """Écrit l'erreur dans un fichier (l'exécutable Windows n'a pas de console)."""
